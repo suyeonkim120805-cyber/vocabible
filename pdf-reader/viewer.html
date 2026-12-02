@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORDSPACE · PDF 리더</title>
+<link rel="stylesheet" href="viewer.css">
+<script defer src="vendor/ocr/tesseract.min.js"></script>
+<script type="module" src="viewer.mjs"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="logo"><span class="logo-icon">W</span><div><strong>WORDSPACE</strong><small>나만의 편입영어</small></div></div>
+    <nav aria-label="메뉴">
+      <button id="railReader" class="nav active" aria-current="page">PDF 읽기</button>
+      <button id="railList" class="nav">모은 단어 <span id="railCount">0</span></button>
+    </nav>
+    <input type="file" id="file" accept=".pdf,application/pdf" hidden>
+    <button class="addcat" id="openPdf">＋ PDF 열기</button>
+    <section class="settings">
+      <h2>한국어 번역</h2>
+      <div class="engine"><span id="engineLight"></span><span id="engineText">내장 단어 뜻 사용 중</span></div>
+      <button class="btn" id="enable">번역 켜기</button>
+      <p id="engineHelp">처음 한 번 Chrome의 영어·한국어 번역 모델을 준비해요.</p>
+    </section>
+    <section class="shortcuts">
+      <h2>PDF 위에서</h2>
+      <div><span>마우스 올리기</span><b>뜻 보기</b></div>
+      <div><span>한 번 클릭</span><b>고정 / 닫기</b></div>
+      <div><span>두 번 클릭</span><b>단어 담기</b></div>
+      <div><span><kbd>Shift</kbd> + 클릭</span><b>단어 담기</b></div>
+    </section>
+    <div class="rail-bottom">PDF는 이 기기에서 열려요.</div>
+  </aside>
+  <main class="panel">
+    <header class="toolbar">
+      <div class="heading"><div class="breadcrumb">PDF 리더</div><h1 id="filename">PDF 읽기</h1></div>
+      <div class="actions">
+        <button id="demo" class="btn">예시 PDF</button>
+        <button id="openTop" class="btn primary">PDF 열기</button>
+        <button id="toggleList" class="btn" aria-expanded="true" aria-controls="saved">모은 단어 <span id="topCount">0</span></button>
+      </div>
+    </header>
+    <div id="readerTools" class="reader-tools" hidden>
+      <div class="segments" aria-label="번역 단위">
+        <button class="seg active" id="wordMode" aria-pressed="true">단어</button>
+        <button class="seg" id="sentenceMode" aria-pressed="false">문장</button>
+      </div>
+      <div class="page-tools">
+        <button id="prev" class="btn icon" aria-label="이전 페이지">‹</button>
+        <label class="page-label"><input id="pageInput" aria-label="페이지 번호" type="number" min="1" value="1"><span id="total"></span></label>
+        <button id="next" class="btn icon" aria-label="다음 페이지">›</button>
+        <button id="zoomOut" class="btn icon" aria-label="축소">−</button>
+        <button id="zoomIn" class="btn icon" aria-label="확대">+</button>
+        <button id="scan" class="btn" title="현재 페이지를 이미지로 다시 인식">OCR</button>
+      </div>
+    </div>
+    <section id="reader" class="reader" aria-label="PDF 본문">
+      <div id="welcome" class="welcome">
+        <div class="welcome-copy"><h2>PDF에서 바로<br>뜻을 찾아보세요.</h2><p>영어 위에 마우스를 올려 뜻을 확인하고, 모르는 단어를 WORDSPACE로 가져가세요.</p></div>
+        <button id="drop" class="drop"><span class="file-icon" aria-hidden="true">PDF</span><strong>PDF를 여기로 끌어 놓기</strong><span>또는 클릭해서 파일 선택</span></button>
+      </div>
+      <div id="pages"></div>
+    </section>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+  <aside class="saved" id="saved" aria-label="모은 단어">
+    <header class="saved-head"><div><h2>모은 단어 <span id="savedCount">0</span></h2><p>뜻을 확인한 뒤 WORDSPACE에 붙여넣어요.</p></div><button class="btn icon" id="hideList" aria-label="단어 목록 닫기">×</button></header>
+    <div class="saved-tools"><button id="sendWords" class="btn primary" hidden disabled>단어장에 담기</button><input id="filter" placeholder="단어 찾기" aria-label="모은 단어 검색"><div class="export"><button id="copy" class="btn" disabled>텍스트 복사</button><button id="download" class="btn" disabled>TXT</button></div><p id="pending" hidden></p></div>
+    <div id="words" class="word-list"></div>
+    <footer class="saved-foot">WORDSPACE → 여러 단어 붙여넣기</footer>
+  </aside>
+</div>
+<div id="bubble" role="region" aria-label="번역 말풍선" hidden>
+  <div class="bubble-head"><span id="bubbleType"></span><button id="closeBubble" class="btn icon" aria-label="말풍선 닫기">×</button></div>
+  <div id="bubbleEnglish"></div>
+  <div id="bubbleKorean" aria-live="polite"></div>
+  <div id="bubbleActions"><button id="saveBubble" class="btn primary">단어 담기</button><button id="sentenceBubble" class="btn">문장 보기</button></div>
+</div>
+</body>
+</html>
